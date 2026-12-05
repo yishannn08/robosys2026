@@ -5,7 +5,7 @@
 
 ## Purpose & Use Cases
 
-- **Bidirectional Translation**: Converts Malay text into Japanese and Japanese text into Malay without needing any language flags or command-line options.
+- **Bidirectional Translation**: Converts Malay text into Japanese and Japanese text into Malay by default, with an optional `-t` flag to specify any target language.
 - **Pipe Support**: Works with standard Unix pipes (|) to translate single lines, multi-line text, or files.
 - **Zero External Dependencies**: Implemented using only Python built-in standard libraries (`sys`, `json`, `urllib`), so no `pip install` or virtual environment setup is required.
 
@@ -39,6 +39,7 @@ Auto-detect the source language and translate into a specified target language (
 ```bash
 $ echo "ありがとうございます" | ./doneberry -t en
 Thank you
+```
 
 ## Input Specifications & Error Handling
 
