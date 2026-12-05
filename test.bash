@@ -11,12 +11,12 @@ res=0
 
 out=$(printf "anjing\nnasi lemak\n" | ./doneberry)
 [ "$?" = 0 ] || ng "$LINENO"
-echo "${out}" | grep -q "^anjing -> ." || ng "$LINENO"
-echo "${out}" | grep -q "^nasi lemak -> " || ng "$LINENO"
+[ "$(echo "${out}" | wc -l)" = 2 ] || ng "$LINENO"
+echo "${out}" | grep -q "犬" || ng "$LINENO"
 
 out=$(echo "ありがとうございます" | ./doneberry)
 [ "$?" = 0 ] || ng "$LINENO"
-echo "${out}" | grep -qi "^ありがとうございます -> terima kasih" || ng "$LINENO"
+echo "${out}" | grep -qi "^terima kasih$" || ng "$LINENO"
 
 out=$(printf "" | ./doneberry 2>/dev/null)
 [ "$?" = 1 ] || ng "$LINENO"
