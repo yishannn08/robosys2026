@@ -25,7 +25,7 @@ def has_letter(text):
     return False
 
 
-def translate(text, dst, src):
+def translate_google(text, dst, src):
     q = urllib.parse.quote(text)
     url = (
         f"https://translate.googleapis.com/translate_a/single"

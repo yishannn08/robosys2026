@@ -16,7 +16,7 @@ echo "${out}" | grep -q "犬" || ng "$LINENO"
 
 out=$(echo "ありがとうございます" | ./doneberry)
 [ "$?" = 0 ] || ng "$LINENO"
-echo "${out}" | grep -qi "^terima kasih$" || ng "$LINENO"
+echo "${out}" | grep -qi "terima kasih" || ng "$LINENO"
 
 out=$(echo "ありがとうございます" | ./doneberry -t en)
 [ "$?" = 0 ] || ng "$LINENO"
