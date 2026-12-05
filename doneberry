@@ -59,7 +59,7 @@ for line in sys.stdin:
             ans = translate(text, "ja", "ms")
         else:
             ans = translate(text,"ms", "ja")
-        print(f"{text} -> {ans}")
+        print(ans)
     except Exception:
         sys.stderr.write("Translation error\n")
         sys.exit(1)
