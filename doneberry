@@ -22,7 +22,8 @@ def has_letter(text):
             return True
     return False
 
-def translate(text, src, dst):
+
+def translate(text, dst, src="auto"):
     q = urllib.parse.quote(text)
     url = (
         f"https://translate.googleapis.com/translate_a/single"
@@ -44,8 +45,13 @@ def translate(text, src, dst):
                 raise
     raise RuntimeError("Empty translation result")
 
-if len(sys.argv) != 1:
-    sys.stderr.write("Usage: doneberry < text\n")
+target_lang = None
+if len(sys.argv) == 1:
+    pass
+elif len(sys.argv) == 3 and sys.argv[1] in ("-t", "--target"):
+    target_lang = sys.argv[2]
+else:
+    sys.stderr.write("Usage: doneberry [-t lang] < text\n")
     sys.exit(1)
 
 has_data = False
@@ -61,11 +67,14 @@ for line in sys.stdin:
         sys.exit(1)
 
     try:
-        if is_japanese(text):
-            ans = translate(text, "ja", "ms")
+        if target_lang:
+            ans = translate(text, target_lang)
+        elif is_japanese(text):
+            ans = translate(text, "ms", src="ja")
         else:
-            ans = translate(text,"ms", "ja")
+            ans = translate(text, "ja", src="ms")
         print(ans)
+
     except Exception:
         sys.stderr.write("Translation error\n")
         sys.exit(1)
@@ -73,4 +82,3 @@ for line in sys.stdin:
 if not has_data:
     sys.stderr.write("No input\n")
     sys.exit(1)
-

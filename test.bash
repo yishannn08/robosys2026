@@ -18,6 +18,10 @@ out=$(echo "ありがとうございます" | ./doneberry)
 [ "$?" = 0 ] || ng "$LINENO"
 echo "${out}" | grep -qi "^terima kasih$" || ng "$LINENO"
 
+out=$(echo "ありがとうございます" | ./doneberry -t en)
+[ "$?" = 0 ] || ng "$LINENO"
+echo "${out}" | grep -qi "thank you" || ng "$LINENO"
+
 out=$(printf "" | ./doneberry 2>/dev/null)
 [ "$?" = 1 ] || ng "$LINENO"
 [ "${out}" = "" ] || ng "$LINENO"
