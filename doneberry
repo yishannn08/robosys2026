@@ -117,7 +117,7 @@ for line in sys.stdin:
         elif is_japanese(text):
             ans = translate(text, "ms", src="ja")
         else:
-            ans = translate(text, "ja", src="ms")
+            ans = translate(text, "ja", src="auto")
         print(ans)
 
     except Exception:
