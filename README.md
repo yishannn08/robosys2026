@@ -45,7 +45,7 @@ doneberry checks the input and exits with status 1 when:
 
 ### Tested Environments
 - **OS**: Ubuntu 24.04 
-- **Python**: 3.10, 3.11, 3.12, 3.13
+- **Python**: 3.10, 3.11, 3.12, 3.13, 3.14
 
 ## License
 
