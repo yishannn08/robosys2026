@@ -19,7 +19,7 @@ $ chmod +x doneberry
 
 ## Usage
 
-Pass input text to `./doneberry` via standard input.Each non-empty line is translated and printed directly to standard output.
+Pass input text to `./doneberry` via standard input. Each non-empty line is translated and printed directly to standard output.
 
 ### 1. Malay to Japanese
 ```bash
