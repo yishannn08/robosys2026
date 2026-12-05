@@ -51,7 +51,7 @@ doneberry checks the input and exits with status 1 when:
 - **Network failure**: Prints `Translation error` and exits with `1`.
 
 ### Tested Environments
-- **OS**: Ubuntu 24.04 
+- **OS**: Ubuntu 24.04 (`ubuntu-latest`)
 - **Python**: 3.10, 3.11, 3.12, 3.13, 3.14
 
 ## License
