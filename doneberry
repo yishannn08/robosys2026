@@ -58,7 +58,7 @@ def translate_google(text, dst, src):
 
 def translate_mymemory(text, dst, src):
     if src == "auto":
-        src = "ja" if is_japanese(text) else "en"
+        src = "ja" if is_japanese(text) else "ms"
     q = urllib.parse.quote(text)
     pair = urllib.parse.quote(f"{src}|{dst}")
     url = f"https://api.mymemory.translated.net/get?q={q}&langpair={pair}"
