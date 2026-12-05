@@ -58,7 +58,13 @@ def translate_google(text, dst, src):
 
 def translate_mymemory(text, dst, src):
     if src == "auto":
-        src = "ja" if is_japanese(text) else "ms"
+        if is_japanese(text)
+             src = "ja"
+        elif dst == "ms":
+            src = "en"
+        else:
+            src = "ms"
+
     q = urllib.parse.quote(text)
     pair = urllib.parse.quote(f"{src}|{dst}")
     url = f"https://api.mymemory.translated.net/get?q={q}&langpair={pair}"
@@ -91,7 +97,7 @@ if len(sys.argv) == 1:
 elif len(sys.argv) == 3 and sys.argv[1] in ("-t", "--target"):
     target_lang = sys.argv[2]
 else:
-    sys.stderr.write("Usage: doneberry [-t lang] < text\n")
+    sys.stderr.write("Usage: msja [-t lang] < text\n")
     sys.exit(1)
 
 has_data = False

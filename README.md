@@ -28,7 +28,6 @@ $ echo "anjing" | ./msja
 ```
 
 ### 2. Japanese to Malay
-
 ```bash
 $ echo "ありがとうございます" | ./msja
 Terima kasih
@@ -43,10 +42,10 @@ Thank you
 
 ## Input Specifications & Error Handling
 
-doneberry checks the input and exits with status 1 when:
+msja checks the input and exits with status 1 when:
 
 - **Empty input**: Prints `No input` and exits with `1`.
-- **Non-alphabetic / numeric-only lines** (e.g., `echo "12345" | ./doneberry`): Prints `Invalid input` and exits with `1`.
+- **Non-alphabetic / numeric-only lines** (e.g., `echo "12345" | ./msja`): Prints `Invalid input` and exits with `1`.
 - **Invalid command-line arguments** (e.g., `./msja arg1` or `./msja -t`): Prints `Usage: msja [-t lang] < text` and exits with `1`.
 - **Network failure**: Prints `Translation error` and exits with `1`.
 
