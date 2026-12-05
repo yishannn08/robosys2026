@@ -58,7 +58,7 @@ def translate_google(text, dst, src):
 
 def translate_mymemory(text, dst, src):
     if src == "auto":
-        if is_japanese(text)
+        if is_japanese(text):
              src = "ja"
         elif dst == "ms":
             src = "en"
