@@ -34,5 +34,9 @@ out=$(echo "anjing" | ./doneberry extra_arg 2>/dev/null)
 [ "$?" = 1 ] || ng "$LINENO"
 [ "${out}" = "" ] || ng "$LINENO"
 
+out=$(echo "anjing" | ./doneberry -t 2>/dev/null)
+[ "$?" = 1 ] || ng "$LINENO"
+[ "${out}" = "" ] || ng "$LINENO"
+
 [ "${res}" = 0 ] && echo "OK"
 exit $res
