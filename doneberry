@@ -5,9 +5,11 @@
 import json
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
+CACHE = {}
 
 def is_japanese(text):
     for ch in text:
@@ -24,6 +26,10 @@ def has_letter(text):
 
 
 def translate(text, dst, src="auto"):
+    key = (src, dst, text)
+    if key in CACHE:
+        return CACHE[key]
+
     q = urllib.parse.quote(text)
     url = (
         f"https://translate.googleapis.com/translate_a/single"
@@ -31,16 +37,27 @@ def translate(text, dst, src="auto"):
     )
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
 
-    for attempt in range(2):
+    for attempt in range(3):
         try:
             with urllib.request.urlopen(req, timeout=5) as res:
                 data = json.loads(res.read().decode("utf-8"))
                 result = "".join(part[0] for part in data[0] if part[0])
                 if result:
+
+                    CACHE[key] = result
                     return result
+
+        except urllib.error.HTTPError as e:
+            if e.code == 429 and attempt < 2:
+                time.sleep(2.0 * (attempt + 1))
+            elif attempt < 2:
+                time.sleep(1.0)
+            else:
+                raise
+
         except Exception:
-            if attempt == 0:
-                time.sleep(0.5)
+            if attempt < 2:
+                time.sleep(1.0)
             else:
                 raise
     raise RuntimeError("Empty translation result")
@@ -55,6 +72,7 @@ else:
     sys.exit(1)
 
 has_data = False
+line_count = 0
 
 for line in sys.stdin:
     text = line.strip()
@@ -65,6 +83,10 @@ for line in sys.stdin:
     if not has_letter(text):
         sys.stderr.write("Invalid input\n")
         sys.exit(1)
+
+    if line_count > 0:
+        time.sleep(0.3)
+    line_count += 1
 
     try:
         if target_lang:
