@@ -13,8 +13,8 @@
 
 ```bash
 $ git clone https://github.com/yishannn08/robosys2026.git
-cd robosys2026
-chmod +x doneberry
+$ cd robosys2026
+$ chmod +x doneberry
 ```
 
 ## Usage
