@@ -9,32 +9,32 @@ ng () {
 
 res=0
 
-out=$(printf "anjing\nnasi lemak\n" | ./doneberry)
+out=$(printf "anjing\nnasi lemak\n" | ./msja)
 [ "$?" = 0 ] || ng "$LINENO"
 [ "$(echo "${out}" | wc -l)" = 2 ] || ng "$LINENO"
 echo "${out}" | grep -q "犬" || ng "$LINENO"
 
-out=$(echo "ありがとうございます" | ./doneberry)
+out=$(echo "ありがとうございます" | ./msja)
 [ "$?" = 0 ] || ng "$LINENO"
 echo "${out}" | grep -qi "terima kasih" || ng "$LINENO"
 
-out=$(echo "ありがとうございます" | ./doneberry -t en)
+out=$(echo "ありがとうございます" | ./msja -t en)
 [ "$?" = 0 ] || ng "$LINENO"
 echo "${out}" | grep -qi "thank you" || ng "$LINENO"
 
-out=$(printf "" | ./doneberry 2>/dev/null)
+out=$(printf "" | ./msja 2>/dev/null)
 [ "$?" = 1 ] || ng "$LINENO"
 [ "${out}" = "" ] || ng "$LINENO"
 
-out=$(echo "12345" | ./doneberry 2>/dev/null)
+out=$(echo "12345" | ./msja 2>/dev/null)
 [ "$?" = 1 ] || ng "$LINENO"
 [ "${out}" = "" ] || ng "$LINENO"
 
-out=$(echo "anjing" | ./doneberry extra_arg 2>/dev/null)
+out=$(echo "anjing" | ./msja extra_arg 2>/dev/null)
 [ "$?" = 1 ] || ng "$LINENO"
 [ "${out}" = "" ] || ng "$LINENO"
 
-out=$(echo "anjing" | ./doneberry -t 2>/dev/null)
+out=$(echo "anjing" | ./msja -t 2>/dev/null)
 [ "$?" = 1 ] || ng "$LINENO"
 [ "${out}" = "" ] || ng "$LINENO"
 
